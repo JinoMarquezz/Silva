@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ff4d6d" />
+  <meta name="description" content="Una página especial de San Valentín para Sara Silva, de parte de Jino." />
+  <link rel="icon" href="assets/img/favicon.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <title>Feliz San Valentín, Sara ✨</title>
+</head>
+
+<body>
+  <!-- Ambient background -->
+  <canvas id="hearts" aria-hidden="true"></canvas>
+
+  <!-- Top controls -->
+  <header class="topbar" aria-label="Controles">
+    <div class="brand" aria-label="San Valentín">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <span class="brand__text">San Valentín</span>
+    </div>
+
+    <div class="controls">
+      <button id="btnMusic" class="btn btn--ghost" type="button" aria-pressed="false" aria-label="Activar o desactivar música">
+        <span class="btn__icon" aria-hidden="true">♪</span>
+        <span class="btn__text">Música</span>
+      </button>
+
+      <button id="btnSpark" class="btn btn--primary" type="button" aria-label="Lanzar chispas de corazones">
+        <span class="btn__icon" aria-hidden="true">❤</span>
+        <span class="btn__text">Chispas</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- HERO -->
+    <section class="hero" aria-label="Portada">
+      <div class="hero__glass">
+        <div class="hero__badge" aria-label="14 de febrero">
+          <span aria-hidden="true">✨</span>
+          <span>14 de febrero</span>
+        </div>
+
+        <h1 class="hero__title">
+          <span class="hero__titleLine">Feliz San Valentín,</span>
+          <span class="hero__titleName">Sara Silva</span>
+        </h1>
+
+        <p class="hero__subtitle" id="typeLine" aria-live="polite">
+          <!-- typewriter fills here -->
+        </p>
+
+        <div class="hero__actions">
+          <button id="btnOpen" class="btn btn--primary btn--big" type="button">
+            Abrir la carta
+          </button>
+          <button id="btnMemories" class="btn btn--ghost btn--big" type="button">
+            Ver recuerdos
+          </button>
+        </div>
+
+        <p class="hero__note">
+          Hecho con cariño por <strong>Jino</strong> 💌
+        </p>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <!-- Inline SVG illustration (no external assets) -->
+        <svg viewBox="0 0 520 520" class="art" role="img" aria-label="Ilustración de corazones">
+          <defs>
+            <radialGradient id="g1" cx="30%" cy="25%" r="80%">
+              <stop offset="0" stop-color="rgba(255,255,255,.95)"/>
+              <stop offset="1" stop-color="rgba(255,255,255,0)"/>
+            </radialGradient>
+            <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#ff4d6d"/>
+              <stop offset="1" stop-color="#ff8fab"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="170" cy="170" r="150" fill="url(#g1)" />
+          <circle cx="350" cy="320" r="160" fill="url(#g1)" />
+
+          <path fill="url(#g2)" opacity=".98" d="M260 401c-9-6-68-44-108-89-35-40-50-74-50-104 0-48 34-82 80-82 30 0 58 16 78 44 20-28 48-44 78-44 46 0 80 34 80 82 0 30-15 64-50 104-40 45-99 83-108 89Z"/>
+
+          <path fill="rgba(255,255,255,.35)" d="M178 190c10-18 25-29 45-29 18 0 34 9 46 27-4 2-9 5-13 9-9-14-20-21-33-21-16 0-28 9-36 22-3-3-6-5-9-8Z"/>
+
+          <g opacity=".8">
+            <circle cx="120" cy="360" r="6" fill="rgba(255,255,255,.75)"/>
+            <circle cx="416" cy="138" r="7" fill="rgba(255,255,255,.75)"/>
+            <circle cx="455" cy="220" r="4" fill="rgba(255,255,255,.75)"/>
+            <circle cx="90" cy="260" r="4" fill="rgba(255,255,255,.65)"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- LETTER MODAL -->
+    <section class="modal" id="letter" aria-label="Carta" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+
+      <article class="modal__card" role="document">
+        <div class="modal__top">
+          <div class="seal" aria-hidden="true">
+            <span class="seal__heart">❤</span>
+          </div>
+          <button class="iconBtn" type="button" data-close="true" aria-label="Cerrar">
+            ✕
+          </button>
+        </div>
+
+        <h2 class="modal__title">Para ti, Sara</h2>
+        <p class="modal__meta">De: <strong>Jino</strong> · Con todo el aprecio</p>
+
+        <div class="letter">
+          <p>
+            Hola <strong>Sara Silva</strong>,
+          </p>
+
+          <p>
+            Hoy quería regalarte algo distinto: una página hecha especialmente para recordarte lo mucho que valoro tu presencia.
+            Desde que te conocí en el trabajo, tu forma de ser —tan auténtica y tan luminosa— se volvió una de esas cosas que
+            uno agradece en silencio.
+          </p>
+
+          <p>
+            Aunque la vida cambió de rumbo y yo renuncié, me quedo con lo bonito: las conversaciones, las risas, la complicidad
+            y esa sensación de que, por un momento, todo tenía un brillo especial.
+          </p>
+
+          <p>
+            Gracias por ser tú. Gracias por la amistad. Y gracias por existir en mi historia.
+            A veces lo nuestro se siente como ese tipo de cariño que el mundo intenta complicar… pero que igual se queda,
+            suave y firme, como una promesa de lo bueno.
+          </p>
+
+          <p>
+            Que este San Valentín te trate con ternura, y que la vida te devuelva multiplicado todo lo bonito que das.
+          </p>
+
+          <p class="letter__sign">
+            Con cariño,<br />
+            <strong>Jino</strong>
+          </p>
+        </div>
+
+        <div class="modal__actions">
+          <button id="btnConfetti" class="btn btn--primary" type="button">
+            Enviar abrazo ✨
+          </button>
+          <button id="btnGift" class="btn btn--ghost" type="button">
+            Abrir mini sorpresa
+          </button>
+        </div>
+
+        <div class="gift" id="gift" hidden>
+          <div class="gift__row">
+            <div class="gift__box" aria-hidden="true">
+              <div class="gift__lid"></div>
+              <div class="gift__base"></div>
+            </div>
+            <div class="gift__text">
+              <h3>Tu mensaje secreto</h3>
+              <p>
+                Si hoy te sientes cansada, recuerda esto: hay personas que te piensan con cariño, sin pedir nada a cambio.
+                Yo soy una de ellas. 💗
+              </p>
+              <button class="btn btn--primary" type="button" id="btnCopy">
+                Copiar mensajito
+              </button>
+              <p class="tiny" id="copyHint" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+      </article>
+    </section>
+
+    <!-- MEMORIES -->
+    <section class="memories" id="memories" aria-label="Recuerdos">
+      <div class="sectionTitle">
+        <h2>Pequeños recuerdos, grandes cosas</h2>
+        <p>
+          No hace falta decir mucho: hay momentos que se sienten.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>🌙 Conversaciones que abrigan</h3>
+          <p>
+            De esas que te dejan sonriendo sin darte cuenta.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>✨ Tu manera de estar</h3>
+          <p>
+            Ser amable sin hacer ruido es una forma preciosa de ser fuerte.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>💼 Del trabajo a la vida</h3>
+          <p>
+            A veces los lugares cambian, pero lo importante se queda en el corazón.
+          </p>
+        </article>
+
+        <article class="card card--highlight">
+          <h3>📸 </h3>
+         
+
+
+          <div class="polaroids" id="polaroids" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <div class="cta">
+        <button id="btnOpen2" class="btn btn--primary btn--big" type="button">
+          Volver a la carta
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" aria-label="Pie de página">
+      <p>
+        Hecho con cariño para <strong>Sara Silva</strong> — de parte de <strong>Jino</strong>.
+      </p>
+      <p class="tiny">
+        Consejo: toca “Música” para ambientar, y “Chispas” para corazones extra.
+      </p>
+    </footer>
+
+    <!-- Confetti layer -->
+    <canvas id="confetti" aria-hidden="true"></canvas>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
